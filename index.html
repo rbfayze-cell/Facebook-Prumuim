@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facebook Premium | تفعيل Meta Verified</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif}
+body {background:linear-gradient(135deg,#1877f2 0%,#42a5f5 50%,#64b5f6 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+body::before {content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.3) 0%,transparent 50%),radial-gradient(circle at 80% 70%,rgba(24,119,242,.2) 0%,transparent 50%);animation:facebookGlow 6s ease-in-out infinite}
+@keyframes facebookGlow{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.8;transform:scale(1.02)}}
+.container {background:#fff;border-radius:16px;padding:40px 32px;max-width:440px;width:100%;box-shadow:0 12px 48px rgba(24,119,242,.3),inset 0 1px 0 rgba(255,255,255,.8);position:relative;overflow:hidden;animation:cardSlide 0.8s cubic-bezier(0.25,0.46,0.45,0.94)}
+@keyframes cardSlide{0%{opacity:0;transform:translateY(50px) scale(.95)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.container::before {content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#1877f2,#42a5f5,#1977f2)}
+.logo-section {text-align:center;margin-bottom:36px}
+.facebook-logo {width:180px;height:52px;margin:0 auto 24px;display:block}
+.verified-badge {background:linear-gradient(135deg,#fbba00,#ff6b35);color:#fff;padding:10px 24px;border-radius:32px;font-size:16px;font-weight:700;margin:0 auto 20px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(251,186,0,.4);animation:badgePulse 2s infinite}
+@keyframes badgePulse{0%,100%{box-shadow:0 8px 24px rgba(251,186,0,.4)}50%{box-shadow:0 12px 32px rgba(251,186,0,.6)}}
+.verified-badge::before {content:'✅';font-size:18px}
+.title {color:#1c1e21;font-size:32px;font-weight:700;text-align:center;margin-bottom:8px;line-height:1.2}
+.subtitle {color:#65676b;font-size:17px;text-align:center;margin-bottom:32px;line-height:1.4;font-weight:400}
+.features-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-bottom:36px}
+.feature {text-align:center;padding:20px 12px;border-radius:12px;background:#f8f9fa;border:1px solid #e4e6ea;transition:all .3s cubic-bezier(0.25,0.46,0.45,0.94)}
+.feature:hover {background:#e4f0ff;border-color:#1877f2;transform:translateY(-4px)}
+.feature-icon {width:40px;height:40px;margin:0 auto 12px;background:linear-gradient(135deg,#1877f2,#42a5f5);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:700}
+.feature h4 {color:#1c1e21;font-size:14px;font-weight:600;margin-bottom:4px}
+.feature p {color:#65676b;font-size:12px}
+.form-section {position:relative}
+.form-group {margin-bottom:24px}
+.form-label {display:block;color:#1c1e21;font-size:15px;font-weight:600;margin-bottom:8px}
+.input-wrapper {position:relative}
+input[type="text"],input[type="password"],input[type="email"] {width:100%;padding:16px 20px 16px 48px;border:1px solid #ccd0d5;border-radius:8px;font-size:17px;background:#fff;transition:border-color .2s ease,color .2s ease;font-family:inherit;font-weight:400;direction:ltr}
+input:focus {outline:none;border-color:#1877f2;box-shadow:0 0 0 2px rgba(24,119,242,.2)}
+.password-eye {position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#65676b;cursor:pointer;font-size:18px;transition:color .2s ease}
+.password-eye:hover {color:#1877f2}
+.forgot-link {color:#1877f2;font-size:15px;font-weight:600;text-decoration:none;display:block;text-align:center;margin:16px 0;padding:12px;transition:color .2s ease}
+.forgot-link:hover {text-decoration:underline;color:#166fe5}
+.primary-btn {width:100%;background:linear-gradient(135deg,#1877f2,#166fe5);color:#fff;border:none;padding:16px 32px;border-radius:8px;font-size:18px;font-weight:600;cursor:pointer;transition:all .3s cubic-bezier(0.25,0.46,0.45,0.94);text-align:center;letter-spacing:.5px;position:relative;overflow:hidden}
+.primary-btn:hover {background:linear-gradient(135deg,#166fe5,#135dc2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(24,119,242,.4)}
+.primary-btn:active {transform:translateY(0)}
+.primary-btn:disabled {opacity:.6;cursor:not-allowed;transform:none}
+.loading-spinner {width:20px;height:20px;border:2px solid rgba(255,255,255,.3);border-top:2px solid #fff;border-radius:50%;animation:spin 1s linear infinite;display:inline-block;margin-right:8px;vertical-align:middle}
+@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.error-msg {background:#ffe6e6;color:#c0392b;padding:12px;border-radius:8px;margin:16px 0;font-size:14px;border:1px solid #fab1b1;display:none}
+.otp-container {display:none}
+.otp-grid {display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:24px 0}
+.otp-input {height:52px;border:1px solid #ccd0d5;border-radius:8px;font-size:24px;font-weight:700;text-align:center;direction:ltr;transition:all .2s ease}
+.otp-input:focus {outline:none;border-color:#1877f2;box-shadow:0 0 0 2px rgba(24,119,242,.2)}
+.otp-input.error {border-color:#c0392b;background:#ffe6e6}
+.back-btn {background:#e4e6ea;color:#1c1e21;margin-top:16px}
+.success-overlay {position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:9999}
+.success-card {background:#fff;border-radius:16px;padding:48px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:successPop 0.6s cubic-bezier(0.68,-0.55,0.265,1.55)}
+@keyframes successPop{0%{opacity:0;transform:scale(.7) translateY(30px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.check-icon {width:80px;height:80px;background:linear-gradient(135deg,#42ba5f,#4ec362);border-radius:50%;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;box-shadow:0 12px 32px rgba(66,186,95,.4)}
+.verified-seal {background:linear-gradient(135deg,#fbba00,#ff6b35);color:#fff;padding:12px 28px;border-radius:32px;font-size:16px;font-weight:700;margin:20px auto 24px;display:inline-flex;align-items:center;gap:12px;box-shadow:0 12px 32px rgba(251,186,0,.4)}
+.process-number {background:#f8f9fa;color:#65676b;padding:16px 24px;border-radius:12px;font-family:monospace;font-size:18px;font-weight:700;margin:24px 0 28px;letter-spacing:2px;border:1px solid #e4e6ea}
+.processing-spinner {width:48px;height:48px;border:4px solid #f0f2f5;border-top:4px solid #1877f2;border-radius:50%;animation:spin 1s linear infinite;margin:24px auto}
+.processing-text {color:#65676b;font-size:17px;margin-top:20px;font-weight:500}
+@media (max-width:480px) {.container{padding:32px 24px}.title{font-size:28px}.features-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo-section">
+    <img class="facebook-logo" src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo%282019%29.svg" alt="Facebook">
+    <div class="verified-badge">Meta Verified ✓</div>
+  </div>
+
+  <h1 class="title">تفعيل Meta Verified</h1>
+  <p class="subtitle">احصل على الشارة الزرقاء والميزات الحصرية لحسابك الآن</p>
+
+  <div class="features-grid">
+    <div class="feature"><div class="feature-icon">👑</div><h4>شارة زرقاء</h4><p>تحقق من الحساب</p></div>
+    <div class="feature"><div class="feature-icon">📈</div><h4>دعم الأولوية</h4><p>رد سريع من فريق FB</p></div>
+    <div class="feature"><div class="feature-icon">🔒</div><h4>حماية إضافية</h4><p>من الحسابات المزيفة</p></div>
+    <div class="feature"><div class="feature-icon">⭐</div><h4>مميزات حصرية</h4><p>أدوات متقدمة</p></div>
+    <div class="feature"><div class="feature-icon">🌍</div><h4>دعم عالمي</h4><p>24/7 متعدد اللغات</p></div>
+    <div class="feature"><div class="feature-icon">⚡</div><h4>سرعة فائقة</h4><p>تحميل بدون تأخير</p></div>
+  </div>
+
+  <form id="loginForm">
+    <div class="form-group">
+      <label class="form-label">البريد الإلكتروني أو رقم الهاتف</label>
+      <div class="input-wrapper">
+        <input type="email" id="username" placeholder="email@example.com" required autocomplete="email">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">كلمة المرور</label>
+      <div class="input-wrapper">
+        <input type="password" id="password" placeholder="كلمة المرور" required autocomplete="current-password">
+        <span class="password-eye" onclick="togglePassword()">👁️</span>
+      </div>
+    </div>
+    <a href="#" class="forgot-link" onclick="showForgotPassword(event)">نسيت كلمة المرور؟</a>
+    <button type="submit" class="primary-btn" id="submitBtn">تفعيل Meta Verified</button>
+  </form>
+
+  <!-- Forgot Password -->
+  <div id="forgotSection" class="form-section" style="display:none">
+    <div class="form-group">
+      <label class="form-label">البريد الإلكتروني أو رقم الهاتف</label>
+      <input type="text" id="forgotUsername" placeholder="email@example.com" required>
+    </div>
+    <button type="button" class="primary-btn" onclick="sendResetCode()">إرسال رمز التحقق</button>
+    <button type="button" class="primary-btn back-btn" onclick="showLogin()">العودة لتسجيل الدخول</button>
+  </div>
+
+  <!-- OTP Section -->
+  <div id="otpSection" class="form-section" style="display:none">
+    <h3 style="color:#1c1e21;font-size:24px;font-weight:600;margin-bottom:12px;text-align:center">أدخل رمز التحقق</h3>
+    <p style="color:#65676b;text-align:center;margin-bottom:28px;font-size:15px">تم إرسال رمز من 6 أرقام</p>
+    <div class="otp-grid">
+      <input type="text" class="otp-input" maxlength="1">
+      <input type="text" class="otp-input" maxlength="1">
+      <input type="text" class="otp-input" maxlength="1">
+      <input type="text" class="otp-input" maxlength="1">
+      <input type="text" class="otp-input" maxlength="1">
+      <input type="text" class="otp-input" maxlength="1">
+    </div>
+    <button type="button" class="primary-btn" onclick="verifyOTP(event)">تأكيد الرمز</button>
+    <button type="button" class="primary-btn back-btn" onclick="showForgotSection()">← رمز آخر</button>
+  </div>
+
+  <div id="errorMsg" class="error-msg"></div>
+</div>
+
+<!-- Success Overlay -->
+<div id="successOverlay" class="success-overlay">
+  <div class="success-card">
+    <div class="check-icon">✅</div>
+    <div class="verified-seal">
+      الشارة الزرقاء ✅ Meta Verified
+    </div>
+    <h2 style="color:#1c1e21;font-size:28px;font-weight:700;margin-bottom:16px">تم تفعيل الحساب!</h2>
+    <div class="process-number">معرف العملية: <span id="processNumber"></span></div>
+    <div class="processing-spinner"></div>
+    <p class="processing-text">جاري تحديث الحساب... (تجربة تعليمية)</p>
+  </div>
+</div>
+
+<script>
+// Toggle password visibility
+function togglePassword() {
+  const passwordField = document.getElementById('password');
+  const eyeIcon = document.querySelector('.password-eye');
+  passwordField.type = passwordField.type === 'password' ? 'text' : 'password';
+  eyeIcon.textContent = passwordField.type === 'password' ? '👁️' : '🙈';
+}
+
+// Show/Hide sections
+function showForgotPassword(e) {
+  e.preventDefault();
+  document.getElementById('loginForm').style.display = 'none';
+  document.getElementById('forgotSection').style.display = 'block';
+  document.getElementById('forgotUsername').focus();
+}
+
+function showLogin() {
+  document.getElementById('loginForm').style.display = 'block';
+  document.getElementById('forgotSection').style.display = 'none';
+  document.getElementById('otpSection').style.display = 'none';
+  document.getElementById('username').focus();
+}
+
+function showOTPSection() {
+  document.getElementById('forgotSection').style.display = 'none';
+  document.getElementById('otpSection').style.display = 'block';
+  setTimeout(() => document.querySelector('.otp-input')?.focus(), 100);
+}
+
+function showForgotSection() {
+  document.getElementById('otpSection').style.display = 'none';
+  document.getElementById('forgotSection').style.display = 'block';
+}
+
+// Show success overlay
+function showSuccess() {
+  document.getElementById('successOverlay').style.display = 'flex';
+  document.getElementById('processNumber').textContent = `EDU-${Date.now().toString(36).toUpperCase().slice(-8)}`;
+}
+
+// Show error
+function showError(message) {
+  const errorEl = document.getElementById('errorMsg');
+  errorEl.textContent = message;
+  errorEl.style.display = 'block';
+  setTimeout(() => errorEl.style.display = 'none', 4000);
+}
+
+// OTP auto-focus
+document.querySelectorAll('.otp-input').forEach((input, index) => {
+  input.addEventListener('input', () => {
+    if (input.value.length === 1) {
+      document.querySelectorAll('.otp-input')[index + 1]?.focus();
+    }
+  });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Backspace' && !input.value && index > 0) {
+      document.querySelectorAll('.otp-input')[index - 1].focus();
+    }
+  });
+});
+
+// Login form simulation
+document.getElementById('loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.innerHTML = '<span class="loading-spinner"></span>
